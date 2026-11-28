@@ -1,0 +1,149 @@
+@import 'lenis/dist/lenis.css';
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #070912;
+  --regolith: #c9b98f;
+  --mare: #6b5f45;
+  --moondust: #ece4cf;
+  --earthshine: #8fa3c7;
+  --font-brand: 'Bricolage Grotesque Variable', 'Jost Variable', sans-serif; /* the signature face: grotesque with ink traps */
+}
+
+html { background: var(--night); scrollbar-width: none; } /* page still scrolls; the bar is just hidden */
+html::-webkit-scrollbar { display: none; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--moondust);
+  font-family: 'Newsreader Variable', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html:has(.moon-menu[open]) { overflow: hidden; } /* the phone menu locks the page behind it */
+::selection { background: var(--regolith); color: var(--night); }
+:focus-visible { outline: 2px solid var(--regolith); outline-offset: 4px; border-radius: 2px; }
+
+@layer components {
+  /* ---- hero ---- */
+  .hero-space { height: 280vh; } /* scroll distance for rise, spin and dock; the logo itself is fixed */
+  .hero-title { position: relative; margin: 0; font-size: 22vw; font-family: 'Jost Variable', Futura, sans-serif; font-weight: 300; color: var(--moondust); }
+  .horizon {
+    position: relative;
+    z-index: 3; /* the moon layer (4) is in front of both MOON and studios (1) */
+    height: 0.76em; /* resized by Hero.jsx: the clip edge sits on the baseline, so letters rise out of it on load */
+    overflow: hidden;
+  }
+  .hero-word { position: relative; display: block; width: max-content; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+  .ltr { display: inline-block; will-change: transform; }
+  .rise { display: inline-block; animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: calc(1.5s + var(--i) * 0.12s); } /* after the moon */
+  .baseline { display: inline-block; width: 0; height: 0; } /* zero-size marker: its offsetTop is the text baseline */
+  .hero-studios {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-family: var(--font-brand);
+    font-weight: 500;
+    margin-top: 0.22em;
+    font-size: max(0.085em, 0.8rem);
+    letter-spacing: 1.1em;
+    padding-left: 1.1em; /* letter-spacing also trails the last letter; equal padding on the left keeps the letters truly centred */
+    text-align: center;
+    color: var(--regolith);
+    animation: fade 1.6s 2.4s backwards;
+  }
+  .stage-in { animation: fade 1.8s 0.1s both; } /* the moon comes first, then MOON rises, then studios */
+
+  /* ---- docked logo ---- */
+  .logo-plate { /* soft patch of night behind the corner logo, so content scrolling under it stays out of the way */
+    width: 260px;
+    height: 150px;
+    background: radial-gradient(ellipse 60% 60% at 70% 35%, var(--night) 55%, transparent 100%);
+  }
+  .logo-link { pointer-events: none; outline: none; }
+  .logo-link:focus-visible .horizon { outline: 2px solid var(--regolith); outline-offset: 0.08em; }
+
+  /* ---- phone menu (Nav.jsx MoonMenu): a native <dialog>; .is-open raises the moon and the links ---- */
+  .moon-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--moondust); pointer-events: auto; overflow: hidden; }
+  .moon-menu::backdrop { background: transparent; }
+  .moon-menu-veil { position: absolute; inset: 0; background: var(--night); opacity: 0; transition: opacity 0.45s; }
+  .moon-menu-moon { position: absolute; right: -22%; bottom: -12%; width: min(92%, 62svh); aspect-ratio: 1; opacity: 0; transform: translateY(60%); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.6s; pointer-events: none; }
+  .moon-menu-link {
+    font-family: var(--font-brand); font-weight: 600; font-size: clamp(2.6rem, 13vw, 4.2rem); line-height: 1.02; letter-spacing: -0.04em;
+    color: transparent; -webkit-text-stroke: 1px rgb(236 228 207 / 0.6);
+    opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1), color 0.3s;
+  }
+  .moon-menu-link:hover, .moon-menu-link:focus-visible, .moon-menu-link[aria-current] { color: var(--moondust); }
+  .moon-menu.is-open .moon-menu-veil { opacity: 1; }
+  .moon-menu.is-open .moon-menu-moon { opacity: 1; transform: none; } /* rises from the bottom edge and rests below the links */
+  .moon-menu.is-open .moon-menu-link { opacity: 1; transform: none; }
+  .moon-menu.is-open .moon-menu-link:nth-child(2) { transition-delay: 0.08s; }
+  .moon-menu.is-open .moon-menu-link:nth-child(3) { transition-delay: 0.16s; }
+  .moon-menu.is-open .moon-menu-link:nth-child(4) { transition-delay: 0.24s; }
+
+  /* ---- contact (Contact.jsx): the sentence letter and the one-question steps ---- */
+  .letter { position: relative; max-width: 24ch; font-family: 'Newsreader Variable', Georgia, serif; font-size: clamp(1.5rem, 2.7vw, 2.4rem); line-height: 1.75; }
+  .letter-blank {
+    max-width: 100%; min-width: 5ch; padding: 0 2px; border: 0; border-bottom: 1px solid var(--regolith); background: transparent;
+    font: inherit; font-style: italic; color: var(--regolith); outline: none;
+    field-sizing: content; /* grows with the answer where supported; elsewhere `size` keeps it as wide as the hint */
+  }
+  .letter-blank::placeholder { color: rgb(201 185 143 / 0.45); }
+  .letter-blank:focus, .steps-input:focus { border-bottom-width: 2px; border-color: var(--regolith); outline: none; } /* the thicker gold underline is the focus mark */
+  .letter-select { appearance: none; cursor: pointer; padding-right: 0.9em; background: linear-gradient(45deg, transparent 50%, var(--regolith) 50%) right 0.2em center / 0.35em 0.35em no-repeat; }
+  .letter-select option { background: var(--night); color: var(--moondust); font-style: normal; }
+  .letter-moon { /* a big moon fading in from the right edge, behind the letter */
+    position: absolute; right: -16%; top: 50%; width: min(62%, 760px); transform: translateY(-50%); pointer-events: none; opacity: 0.9;
+    -webkit-mask-image: linear-gradient(100deg, transparent 18%, #000 60%); mask-image: linear-gradient(100deg, transparent 18%, #000 60%);
+    animation: fade 2s 0.2s both;
+  }
+  .steps-moon { position: absolute; right: -8%; bottom: -22%; width: min(46%, 620px); pointer-events: none; opacity: 0.85; }
+  .step-in { animation: step-in 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  @media (max-width: 767px) {
+    .letter-moon { right: -40%; top: 4%; width: 95%; transform: none; opacity: 0.35; }
+    .steps-moon { right: -30%; bottom: -10%; width: 85%; opacity: 0.5; }
+  }
+
+  /* ---- section type: big statements in the signature face ---- */
+  .statement { font-family: var(--font-brand); font-weight: 600; letter-spacing: -0.035em; line-height: 0.98; }
+  .project-name { /* huge project name, moonlit at the top and fading out where it meets the screenshot */
+    font-family: var(--font-brand);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    padding-bottom: 0.08em; /* room for descenders inside the clipped gradient */
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(to bottom, var(--moondust) 8%, var(--regolith) 48%, rgb(201 185 143 / 0) 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* ---- work: horizontal gallery on wide screens (class added by Work.jsx only when it pins) ---- */
+  .work-section { padding-block: 12vh; }
+  .work--h { height: 100vh; padding: 13vh 0 2.5vh; display: flex; flex-direction: column; overflow: hidden; } /* top padding keeps the heading clear of the nav */
+  .work--h .work-track { flex-direction: row; width: max-content; align-items: flex-end; margin-top: 13vh; } /* room for the names above the frames */
+  /* width also capped by the screen height (100vh minus heading, names, padding and the frame's title bar), so everything fits on one screen */
+  .work--h .work-panel { width: min(66vw, 1100px, calc((71.5vh - 120px) * 16 / 9)); }
+}
+
+@keyframes rise { from { transform: translateY(65%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes step-in { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 639px) { .logo-plate { width: 170px; height: 90px; } } /* the phone logo is smaller, so its patch is too */
+@media (min-width: 640px) { .hero-space { height: 330vh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-space { height: 100vh; }
+  .rise, .hero-studios, .stage-in { animation: none; }
+  .moon-menu-veil, .moon-menu-moon, .moon-menu-link { transition: none !important; }
+  .letter-moon, .step-in { animation: none; }
+}

@@ -1,0 +1,37 @@
+# ---- dependencies and build output (rebuilt by `npm install` / `npm run build`) ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# ---- secrets: API keys, form keys ----
+.env
+.env.*
+!.env.example
+
+# ---- private working files: design explorations, old versions, reference screenshots ----
+docs/
+/image.png
+/*.jpeg
+/*.jpg
+
+# ---- huge brand renders (17 MB each, regenerated from NASA's map); brand/logo stays ----
+brand/moon-full-4096*.png
+
+# ---- tool output: browser test screenshots, code graph, AI assistant settings ----
+.playwright-mcp/
+graphify-out/
+.claude/settings.local.json
+
+# ---- logs ----
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ---- editor and OS clutter ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

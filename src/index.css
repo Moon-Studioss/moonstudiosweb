@@ -28,6 +28,7 @@ body {
   overflow-x: hidden;
 }
 html:has(.moon-menu[open]) { overflow: hidden; } /* the phone menu locks the page behind it */
+html:has(.peek) { overflow: hidden; } /* so does a project lifted for a live look */
 ::selection { background: var(--regolith); color: var(--night); }
 :focus-visible { outline: 2px solid var(--regolith); outline-offset: 4px; border-radius: 2px; }
 
@@ -132,10 +133,14 @@ html:has(.moon-menu[open]) { overflow: hidden; } /* the phone menu locks the pag
   .work--h .work-track { flex-direction: row; width: max-content; align-items: flex-end; margin-top: 13vh; } /* room for the names above the frames */
   /* width also capped by the screen height (100vh minus heading, names, padding and the frame's title bar), so everything fits on one screen */
   .work--h .work-panel { width: min(66vw, 1100px, calc((71.5vh - 120px) * 16 / 9)); }
+  /* a frame lifted for a live look (Work.jsx): it grows from where it sat to the middle of the screen, over a blur of everything else */
+  .peek-veil { position: fixed; inset: 0; z-index: 50; background: rgb(7 9 18 / 0.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: fade 0.5s ease-out both; }
+  .peek-window { position: fixed; z-index: 51; transform-origin: 0 0; box-shadow: 0 50px 120px -20px rgb(0 0 0 / 0.85); animation: peek-lift 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 }
 
 @keyframes rise { from { transform: translateY(65%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes peek-lift { from { transform: translate(var(--dx), var(--dy)) scale(var(--k)); box-shadow: none; } } /* starts exactly over its frame */
 @keyframes step-in { from { opacity: 0; transform: translateY(24px); } }
 
 @media (max-width: 639px) { .logo-plate { width: 170px; height: 90px; } } /* the phone logo is smaller, so its patch is too */
@@ -145,5 +150,5 @@ html:has(.moon-menu[open]) { overflow: hidden; } /* the phone menu locks the pag
   .hero-space { height: 100vh; }
   .rise, .hero-studios, .stage-in { animation: none; }
   .moon-menu-veil, .moon-menu-moon, .moon-menu-link { transition: none !important; }
-  .letter-moon, .step-in { animation: none; }
+  .letter-moon, .step-in, .peek-veil, .peek-window { animation: none; }
 }

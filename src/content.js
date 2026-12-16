@@ -24,15 +24,22 @@ export const services = [
   },
 ]
 
-// kind: 'Client work' | 'Concept'. image: a full-page screenshot (1440px wide); it scrolls itself inside the frame. href: the live site, opened in a new tab by the Preview button. The old demos' screenshots are in docs/old-work/.
+// kind: 'Client work' | 'Concept'. href: the live site. Its frame shows the site itself, loaded live (so the site must allow being
+// framed), and a mouse resting on it lifts it to the middle to be scrolled and clicked. The old demos' screenshots are in docs/old-work/.
 export const projects = [
   {
     name: 'SRC e-solutions',
     business: 'Project builders for engineering students',
     kind: 'Client work',
     text: 'Students pick an idea by plugging a wire into their branch, submit it in three minutes, and track it with a reference code.',
-    image: '/work/srcesolutions.webp',
     href: 'https://src-e-solutionss.vercel.app/',
+  },
+  {
+    name: 'Koraput Coffee House',
+    business: 'A highland coffee house in Semiliguda, Koraput',
+    kind: 'Client work',
+    text: 'The menu, the story of coffee in the Eastern Ghats, and directions to the café, with reviews from its regulars.',
+    href: 'https://koraputcoffeehouse.vercel.app/',
   },
 ]
 
